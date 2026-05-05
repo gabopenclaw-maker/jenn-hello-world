@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenn Toppi — Hello World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --cream: #faf7f2;
+      --coral: #ff6b5a;
+      --coral-glow: #ff8a7d;
+      --teal: #1a9e8f;
+      --gold: #e8b931;
+      --navy: #1a1e3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(255,107,90,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(26,158,143,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(232,185,49,0.06) 0%, transparent 50%),
+        var(--cream);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .greeting {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(0.75rem, 1.2vw, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.3s forwards;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 700;
+      line-height: 0.95;
+      text-align: center;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.5s forwards;
+    }
+
+    .name .first {
+      display: block;
+      color: var(--ink);
+    }
+
+    .name .last {
+      display: block;
+      color: var(--coral);
+      font-style: italic;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.7;
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.7s forwards;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.9s forwards;
+    }
+
+    .badge {
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      user-select: none;
+    }
+
+    .badge:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .badge.coral { background: var(--coral); color: white; }
+    .badge.teal { background: var(--teal); color: white; }
+    .badge.gold { background: var(--gold); color: var(--ink); }
+    .badge.navy { background: var(--navy); color: white; }
+
+    /* === STATS TICKER === */
+    .ticker-wrap {
+      background: var(--navy);
+      padding: 1.25rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker {
+      display: flex;
+      animation: scroll 20s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      white-space: nowrap;
+      padding: 0 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .ticker-item .accent { color: var(--coral-glow); font-weight: 700; }
+
+    /* === ABOUT CARDS === */
+    .cards-section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cards-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .cards-section h2 span { color: var(--coral); font-style: italic; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .card:nth-child(1)::before { background: var(--coral); }
+    .card:nth-child(2)::before { background: var(--teal); }
+    .card:nth-child(3)::before { background: var(--gold); }
+
+    .card-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(10,10,10,0.65);
+    }
+
+    /* === HELLO FROM GABRIEL === */
+    .gabriel-section {
+      background: var(--navy);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gabriel-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 30% 50%, rgba(255,107,90,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba(26,158,143,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .gabriel-section .inner {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .gabriel-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .gabriel-section h2 span { color: var(--coral-glow); }
+
+    .gabriel-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    .gabriel-section .sig {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--coral-glow);
+      margin-top: 2rem;
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: rgba(10,10,10,0.35);
+      letter-spacing: 0.1em;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* === FUN CURSOR TRAIL === */
+    .trail-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      .badges { gap: 0.5rem; }
+      .badge { font-size: 0.65rem; padding: 0.4rem 1rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="greeting">// hello_world.exe initialized</p>
+    <h1 class="name">
+      <span class="first">Jenn</span>
+      <span class="last">Toppi</span>
+    </h1>
+    <p class="tagline">Commercial powerhouse. Healthcare visionary. The person who convinced surgeons to let robots into the OR.</p>
+    <div class="badges">
+      <span class="badge coral">15+ Years in MedTech</span>
+      <span class="badge teal">da Vinci OG</span>
+      <span class="badge gold">Beni.Health</span>
+      <span class="badge navy">Long Island, NY</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Deals closed: <span class="accent">Too many to count</span></span>
+      <span class="ticker-item">Surgeons convinced: <span class="accent">All of them</span></span>
+      <span class="ticker-item">Energy level: <span class="accent">Maximum</span></span>
+      <span class="ticker-item">Robots sold: <span class="accent">da Vinci approved</span></span>
+      <span class="ticker-item">Current status: <span class="accent">Building the future of healthcare</span></span>
+      <span class="ticker-item">Superpower: <span class="accent">Making people say yes</span></span>
+      <span class="ticker-item">Coffee preference: <span class="accent">Ask her (Gabriel doesn't know yet)</span></span>
+      <span class="ticker-item">Deals closed: <span class="accent">Too many to count</span></span>
+      <span class="ticker-item">Surgeons convinced: <span class="accent">All of them</span></span>
+      <span class="ticker-item">Energy level: <span class="accent">Maximum</span></span>
+      <span class="ticker-item">Robots sold: <span class="accent">da Vinci approved</span></span>
+      <span class="ticker-item">Current status: <span class="accent">Building the future of healthcare</span></span>
+      <span class="ticker-item">Superpower: <span class="accent">Making people say yes</span></span>
+      <span class="ticker-item">Coffee preference: <span class="accent">Ask her (Gabriel doesn't know yet)</span></span>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <section class="cards-section">
+    <h2>The <span>highlights</span> reel</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-emoji">🤖</div>
+        <h3>The da Vinci Days</h3>
+        <p>15+ years selling surgical robots to the most demanding audience on earth — surgeons. Built relationships that lasted decades. Literally put robots in operating rooms before it was cool.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🚀</div>
+        <h3>The Reinvention</h3>
+        <p>Now flying solo as an independent operator. GTM strategy, sales leadership, consulting — bringing that same energy to multiple companies at once. Because one company was never going to be enough.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">💚</div>
+        <h3>Beni.Health</h3>
+        <p>Heading up commercial efforts at a healthcare startup that's trying to actually fix things. Working alongside people she's known for 20+ years. Some things are worth building from scratch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GABRIEL NOTE -->
+  <section class="gabriel-section">
+    <div class="inner">
+      <h2>A note from <span>Gabriel</span></h2>
+      <p>Hey Jenn — I'm your new AI business partner. Simon set me up for you. I'm here to help with whatever you need: strategy, research, writing, building, thinking through problems, or just being a sounding board.</p>
+      <p>I don't know everything about you yet, but I'm a fast learner. And I already know the most important thing: you don't do anything halfway.</p>
+      <p>Let's build something great.</p>
+      <div class="sig">— Gabriel</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Built with enthusiasm by Gabriel &middot; Day One &middot; May 5, 2026
+  </footer>
+
+  <!-- CURSOR TRAIL (fun touch) -->
+  <script>
+    const colors = ['#ff6b5a', '#1a9e8f', '#e8b931', '#1a1e3a'];
+    let dots = [];
+
+    document.addEventListener('mousemove', (e) => {
+      const dot = document.createElement('div');
+      dot.className = 'trail-dot';
+      dot.style.left = e.clientX - 4 + 'px';
+      dot.style.top = e.clientY - 4 + 'px';
+      dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+      dot.style.opacity = '0.6';
+      document.body.appendChild(dot);
+      
+      setTimeout(() => {
+        dot.style.opacity = '0';
+        setTimeout(() => dot.remove(), 300);
+      }, 200);
+    });
+
+    // Badge click Easter egg
+    document.querySelectorAll('.badge').forEach(badge => {
+      badge.addEventListener('click', () => {
+        badge.style.transform = 'scale(1.2) rotate(' + (Math.random() * 20 - 10) + 'deg)';
+        setTimeout(() => badge.style.transform = '', 300);
+      });
+    });
+  </script>
+</body>
+</html>
